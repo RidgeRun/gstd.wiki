@@ -1,5 +1,13 @@
 The GStreamer Daemon, called '''gstd''', is a multi-threaded application for controlling audio and video streaming using D-Bus messages.  GStreamer Daemon is written in Vala to simplify gobject management.  The Vala GStreamer binding is used to simplify access to the GStreamer library.  Although GStreamer Daemon was first used in embedded devices, there are no dependencies beyond GStreamer and D-Bus, and access to a Vala compiler if you want to modify the code.
 
+== System Overview ==
+
+A system that uses GStreamer Daemon needs to include D-Bus Daemon, GStreamer libraries, and one or more D-Bus aware applications that are exchanging messages and signals with GStreamer Daemon.
+
+GStreamer Daemon registers a service on D-Bus named ''com.ridgerun.gstreamer.gstd''. A GStreamer Daemon command line parameter allows the messages to flow over either the system bus or the session bus. Clients use this same service name and bus to connect to GStreamer Daemon. There is support for two classes: Factory and Pipeline. GStreamer Daemon registers a factory object with D-Bus, with the path ''/com/ridgerun/gstreamer/gstd/factory''.  The factory is used to create pipelines, which will create a dynamice D-Bus pipeline object that is used to control the pipeline.
+
+<img src="http://www.ridgerun.com/~tfischer/600px-Gsdt-diagram-message.png" alt="GStreamer design diagram"> </img>
+
 == External interfaces ==
 
 The GStreamer Daemon interacts with the rest of the Linux system via several external interfaces.
