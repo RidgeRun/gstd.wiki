@@ -1,0 +1,3 @@
+* [http://www.youtube.com/watch?v=YnkVa7d4X-w GStreamer Daemon Overview]
+* [http://www.youtube.com/watch?v=RMbNh-dZs90 Building GStreamer Daemon]
+* [http://www.youtube.com/watch?v=LUCf8YNdghs GStreamer Daemon In Action]
