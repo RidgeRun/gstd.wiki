@@ -1,0 +1,16 @@
+= GStreamer Daemon - Streaming audio-video server =
+
+GStreamer Daemon (<tt>gstd</tt>), is a [http://gstreamer.freedesktop.org GStreamer] framework for controlling audio and video streaming using [http://www.freedesktop.org/wiki/Software/dbus D-Bus] messages.  You can use GStreamer Daemon with  [http://qt.nokia.com Qt] applications, web interfaces, and as a test execution environment for validating GStreamer elements.
+
+== Getting started ==
+
+* [[GStreamer Daemon Training Videos]]
+* [[GStreamer Daemon Design]]
+* [[Building GStreamer Daemon]]
+* [[D-Bus message format]]
+* [[Command line examples]]
+* [[Developer hints]]
+
+== Project logo ==
+
+This beautiful picture of a Harrier is licensed under the Creative Commons Attribution-NoDerivatives license by [http://www.flickr.com/photos/wolfraven/ wolfpix at flickr].  Harrier was the initial project name for GStreamer Daemon.
