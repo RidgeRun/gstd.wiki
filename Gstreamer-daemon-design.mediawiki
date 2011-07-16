@@ -28,7 +28,7 @@ Like ''gst-launch'', the first steps is to create a GStreamer pipeline.  These c
 
 == Code design ==
 
-GStreamer Daemon is a relatively simple application, around 700 lines of Vala code plus 250 lines of XML encoded messages.  The main gstd parts include the main program, gstd factory, gstd pipeline, with helper modules for interactive client support, Posix signal handling, and a watchdog facility.
+GStreamer Daemon is a relatively simple application, around 700 lines of Vala code plus 250 lines of XML encoded messages.  The main gstd parts include the main program, gstd factory, gstd pipeline, with helper modules for Posix signal handling, and a watchdog facility.
 
 === Vala bindings ===
 
