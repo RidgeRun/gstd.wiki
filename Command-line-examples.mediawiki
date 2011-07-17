@@ -43,7 +43,7 @@ GStreamer Daemon includes a ''gst-launch'' style client.  The client can be used
 The command line streaming media client syntax is
 
 <pre>
-gst-client &lt;command&gt; &lt;argument 1&gt; ...  &lt;argument n&gt;
+gst-client [<flags>*] [<command> [<arguments>*]]
 </pre>
 
 To see the options or flags available on gst-client, you could enter:
