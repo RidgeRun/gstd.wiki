@@ -54,9 +54,8 @@ gst-client --help
 
 By the moment, it has three flags available:
 <pre>
- -p, --by_path            Pipeline path, for which command will be apply.Usage:-p &lt;path&gt;
- -s, --enable_signals     Flag to enable the signals reception.Usage:-s &lt;1&gt;
- -d, --debug              Flag to enable the server message,useful just with 'create' command.Usage:-d &lt;1&gt;
+ -p, --by_path            Pipeline path, for which command will be apply.  Usage:-p <path>
+ -s, --enable_signals     Flag to enable the signals reception.
 </pre>
 
 
@@ -114,19 +113,20 @@ This is the list of supported commands:
 You can ask for syntax help for a specific command, using:
 
 <pre>
-gst-client help  &lt;command&gt;
+gst-client help  <command>
 </pre>
 
 For example:
+
 <pre>
 gst-client help set
 
 Command: set
 Description: Sets an element's property value of the pipeline(option -p needed)
-Syntax: -p <path> set <element_name> <property_name> <data-type> <value>
+Syntax: -p <path> set <element_name> <property_name> <data_type> <value>
 </pre>
 
-Where the supported <data-type>s include: boolean, integer, int64, and string.
+Where the supported &lt;data_type&gt;s include: boolean, integer, int64, and string.
 
 === Creating a pipeline ===
 
@@ -135,7 +135,7 @@ Creating a pipeline leaves the GStreamer bus in the NULL [http://gstreamer.freed
 General format:
 
 <pre>
-gst-client create &lt;gst-launch style pipeline&gt;
+gst-client create <gst-launch style pipeline>
 </pre>
 
 Examples:
@@ -164,7 +164,13 @@ When you create a pipeline, it is in the NULL state.  To start the pipeline you 
 General format:
 
 <pre>
-gst-client -p <path> &lt;pipeline path returned by gst-client create&gt; play
+gst-client -p <path> play
+</pre>
+
+or
+
+<pre>
+gst-client -p <path_number> play
 </pre>
 
 Example:
