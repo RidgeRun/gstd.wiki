@@ -1,0 +1,97 @@
+== References ==
+
+* [http://www.valadoc.org vala GStreamer binding]
+
+== git hints ==
+
+===  Cloning GStreamer Daemon source ===
+
+* [http://www.kernel.org/pub/software/scm/git/docs/everyday.html Everyday GIT]
+* [http://www.kernel.org/pub/software/scm/git/docs/gittutorial.html GIT tutorial]
+
+<pre>
+git clone git@github.com:RidgeRun/gstd.git
+cd gstd/src
+</pre>
+
+=== Pushing local change to github repository ===
+
+<pre>
+git pull              # make sure you are current
+make                  # verify it builds
+git diff HEAD         # verify you are only committing the changes you intend
+git add *.c *.vala    # if you change a vala file need to check in the C file too
+git commit
+git push --dry-run 
+git push 
+</pre>
+
+=== Tagging repository ===
+
+<pre>
+git tag -m "Cleaned up d-bus messages to include a success code and include a pipeline identifier with each signal." gstd-1.1
+git push --dry-run --tags 
+git push --tags 
+</pre>
+
+== Feature wish list ==
+
+c) When in gst-client command line mode, don't print out "Ok." after execution (Linux apps are silent on success).
+
+d) When in gst-client command line mode, return non-zero if the command failed. This allows
+
+<pre>
+if gst-client-bsd ping ; then
+    echo ERROR: GStreamer Daemon not running
+    echo Please start using:
+    echo "gstd --system &"
+    exit -1
+fi
+</pre>
+
+e) At the end of gst-client printed help output, give example usage.
+
+f) Add configure option --disable-readline to allow building without readline library being installed.
+
+g) Switch from using readline to using editline.
+
+h) Combine gst-client and gst-client-bsd into single gst-client and change the licensing text to say it has a bsd lience unless readline is used, then it has a gpl2 license.  This goes with wish (f).
+
+i) Allow multiple commands on a single gst-client command line by separating the commands with a semi-colon.
+
+j) Don't require quotes around the pipeline in gst-client create.  This will more closely match the syntax of gst-launch making it easier for beginners.
+
+k) Have gstd remember the pipelines so when the pipelines are listed, the actual contents of the pipeline can been seen.  Helpful when debugging an application that uses gstd where you can separately run gst-client to see what is going on with gstd.
+
+l) The most common use model is just to have one pipeline active.  Use the default value /com/ridgerun/gstreamer/gstd/pipe0 if -p isn't specified.  Also support shorthand notation of -p 0 or -p 1 instead of requiring /com/ridgerun/gstreamer/gstd/pipe.
+
+== Submitting VAPI pataches ==
+
+If you find a capability unavailable in Vala because of missing code in a VAPI file (such as a missing constant definition), please submit a patch to the Vala team.
+
+For example:
+
+<pre>
+cd /usr/local/share/vala-0.12/vapi
+quilt new posix_sig_proc_mask.patch
+quilt add posix.vapi
+emacs posix.vapi
+quilt refresh
+less patches/posix_sig_proc_mask.patch # verify only changes you intended are included
+</pre>
+
+Submit the defect at https://bugzilla.gnome.org/enter_bug.cgi?product=vala with the Component being set to Binding.
+
+== Design Review Notes ==
+
+A) XOverlay interface requires a window ID to be set in a synchronous manner. It is used with a widget on X11.  The X11 ID for ready / pause posts message on bus to prepare Xwindow ID, This keeps X11 from opening new Xwindow when one already exists.  This introduces a coupling between xvideosink and GStreamer Daemon.  This will be removed when a cleaner solution is devised.  Used to force xvimagesink to render into a window controlled by the application sending messages to gstd instead of opening a new window.
+
+B) Synchronous set state now waits for ever.  If a client wants to detect a problem with a state change, use asynchronous set state change and monitor for the change using the state change signal.
+
+C) GstClient can't receive signals because there is no gmail loop.  See comments in parse_cmd for details.
+
+D) GStreamer base transfer class drops custom events.  When this gets fixed, the pipeline ping can be enhanced to send a custom event though pipeline to verify all elements in the pipeline are alive.
+
+E) To keep message / signal documentation up-to-date, need to create a XSLT-stylesheet to transform the XML description of the DBUS interface into a Wikipage format.
+
+F) Need to rename PipelineSpeed to PipelineSetSpeed and add a new PipelineGetSpeed method to be consistent with other methods.
