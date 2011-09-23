@@ -25,6 +25,7 @@ cd gstd
 
 <pre>
 ./configure
+
 make
 </pre>
 
