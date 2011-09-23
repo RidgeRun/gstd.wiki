@@ -17,7 +17,7 @@ Currently GStreamer daemon has been tested with Vala 0.12.1, which can be found 
 The following creates a ''gstd'' directory in your current working directory that contains the GStreamer Daemon source code.
 
 <pre>
-git clone git://github.com/RidgeRun/gstd.git gstd
+git clone git://github.com/RidgeRun/gstd.git gstd<br>
 cd gstd
 </pre>
 
