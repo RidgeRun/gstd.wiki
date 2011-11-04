@@ -7,7 +7,7 @@ You can build and run GStreamer Daemon on your host PC.  You need the developmen
 On Debian / Ubuntu, the command to install the packages is something like:
 
 <pre>
-sudo apt-get install libdbus-1-dev libdbus-glib-1-dev libgstreamer0.10-dev libreadline-dev libgstreamer-plugins-base0.10-dev git
+sudo apt-get install libdbus-1-dev libdbus-glib-1-dev libgstreamer0.10-dev libreadline-dev libgstreamer-plugins-base0.10-dev git libreadline-dev
 </pre>
 
 Currently GStreamer daemon has been tested with Vala 0.12.1, which can be found at on the [http://live.gnome.org/Vala/Release Vala release page].  You only need to install Vala if you plan to modify the source code.  Do not change the C files - those are derived files.  The source files end in .xml and .vala.
