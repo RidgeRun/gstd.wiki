@@ -26,6 +26,12 @@ git push --dry-run
 git push 
 </pre>
 
+=== Merging from a branch ===
+
+<pre>
+
+</pre>
+
 === Tagging repository ===
 
 <pre>
