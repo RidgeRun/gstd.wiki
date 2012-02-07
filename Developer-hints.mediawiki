@@ -30,7 +30,13 @@ git push
 === Merging from a branch ===
 
 <pre>
-
+git clone git@github.com:RidgeRun/gstd.git
+git branch -a
+git checkout  -b cleanu-pmerge remotes/origin/cleanup
+git branch -a
+git checkout master
+git status
+git merge cleanup-merge
 </pre>
 
 === Tagging repository ===
