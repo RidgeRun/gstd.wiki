@@ -11,6 +11,7 @@
 
 <pre>
 git clone git@github.com:RidgeRun/gstd.git
+
 cd gstd/src
 </pre>
 
