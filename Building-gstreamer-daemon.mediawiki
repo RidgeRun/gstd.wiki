@@ -28,7 +28,8 @@ cd gstd
 
 <pre>
 ./configure
-
+</pre>
+<pre>
 make
 </pre>
 
