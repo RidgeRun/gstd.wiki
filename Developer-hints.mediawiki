@@ -108,3 +108,67 @@ D) GStreamer base transfer class drops custom events.  When this gets fixed, the
 E) To keep message / signal documentation up-to-date, need to create a XSLT-stylesheet to transform the XML description of the DBUS interface into a Wikipage format.
 
 F) Need to rename PipelineSpeed to PipelineSetSpeed and add a new PipelineGetSpeed method to be consistent with other methods.
+
+
+=== 20121101 design review ===
+
+Overall:
+
+# Add doxygen documentation
+# Update D-Bus_message_format document
+
+==== main.vala ====
+
+# don't need both ability to specify system and session buses.  Instead just default to system bus (like gst-client does).
+# does signals support work and what is the poll rate mean
+# does watchdog support work
+# missing doxygen documentation
+# should we catch the SIGTERM and handle it gracefully?
+# should we use GLib.Bus.own_name() instead of conn.get_object()/bus.request_name() -- ask Michael
+
+
+
+==== gstd-factory.vala ====
+
+# remove commented out code
+# Create() returns empty string on error, not null string
+# include the pipeline that couldn't be destroyed in log message in Destroy()
+# do we need a try/catch when we destroy a pipeline?
+# add display-pipe command that prints out the current pipeline being used (maybe in dot format)
+# does factory need a destructor method that nicely cleans up all the pipelines? -- ask Michael
+
+
+==== gstd-pipeline.vala ====
+
+# get rid of the autostop logic
+# update D-Bus_message_format to document QoS signal
+# fix spelling errors
+# ask Seb about WindowID and bus_sync_callback()
+# did pipeline signals ever work?  What is a simple test?
+# ask Seb about keepalive
+# in Pipeline() creation routine, get rid of this.PipelineIsInitialized() since it will always be initialized at this point in the code.
+# in PipelineSetStateImpl and PipelineGetState() ElementGetState()  pass in the time to wait for the state change to complete instead of waiting forever.
+#  update D-Bus_message_format to document PipelineSetState, get rid of the other documented set state methods
+
+==== gst-client-bsd.vala ====
+
+# delete this file
+
+
+==== gst-client.vala ====
+
+# change the license to indicate if readline is used, the license is gpl2
+# better approach is have the client written in C and use the libgstc library
+# switch from readline to editline so we can maintain bsd lience on the client example
+
+
+
+==== gst-watchdog.vala ====
+
+# check with Seb on what it takes to get this working
+# does the watchdog concept add clicking sound to audio pipelines?
+
+==== gst-signals.vala ====
+
+# Add test cases to show signal catching works
+
