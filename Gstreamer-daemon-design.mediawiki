@@ -20,7 +20,7 @@ In addition, a few GStreamer Daemon specific command line parameters are support
 
 === D-Bus messages ===
 
-D-Bus messages are used to create GStreamer pipelines, control the various pipelines, monitor the pipelines, and finally destroy a pipeline when it is no longer needed.  Multiple applications can exchange D-Bus messages with gstd to interact with multiple pipelines (or even a single pipeline).  For example, an audio stream may be started at a device using a graphical interface with touch screen support.  Then the user moves to a different location and uses a web browser to interact with the device to adjust the volume.  The user could even use an IR remote to control the audio playback.  There is an extensive set of [[D-Bus message format | gstd supported D-Bus messages]].
+D-Bus messages are used to create GStreamer pipelines, control the various pipelines, monitor the pipelines, and finally destroy a pipeline when it is no longer needed.  Multiple applications can exchange D-Bus messages with gstd to interact with multiple pipelines (or even a single pipeline).  For example, an audio stream may be started at a device using a graphical interface with touch screen support.  Then the user moves to a different location and uses a web browser to interact with the device to adjust the volume.  The user could even use an IR remote to control the audio playback.  There is an extensive set of [http://sourceforge.net/apps/mediawiki/gstd/index.php?title=D-Bus_message_format gstd supported D-Bus messages].
 
 === GStreamer sources and sinks ===
 
