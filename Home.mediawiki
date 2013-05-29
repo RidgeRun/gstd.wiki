@@ -9,6 +9,7 @@ GStreamer Daemon (<tt>gstd</tt>), is a [http://gstreamer.freedesktop.org GStream
 * [[Building GStreamer Daemon]]
 * [https://sourceforge.net/apps/mediawiki/gstd/index.php?title=D-Bus_message_format D-Bus message format]
 * [[Command line examples]]
+* [[Debugging hints]]
 * [[Developer hints]]
 
 == Project logo ==
