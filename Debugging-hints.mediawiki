@@ -1,0 +1,6 @@
+= Displaying GStreamer Daemon's registered interfaces =
+With gstd running, you can always run
+
+ gdbus introspect -y -d com.ridgerun.gstreamer.gstd -o /com/ridgerun/gstreamer/gstd -r
+
+This will expose the current interface registered for gstd. This list will dynamically grow as you add objects to the bus, so you might want to run it after creating the pipelines for it to show the complete interface.
