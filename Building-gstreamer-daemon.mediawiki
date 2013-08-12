@@ -250,6 +250,27 @@ You need to restart the D-Bus daemon.
 
 which invokes the D-Bus daemon method <tt>org.freedesktop.DBus.ReloadConfig</tt>.
 
+==== Failed to register busname ====
+
+After starting the daemon with
+
+ gstd --session &
+ gstd[11674]: Started
+ gstd[11674]: Registered busname
+
+You get the following error messages when trying to use gst-client
+
+ gst-client
+ dbus[530]: [system] Activating service name='com.ridgerun.gstreamer.gstd' (using servicehelper)
+ gstd[11686]: Started
+ gstd[11686]: Failed to register busname
+ gstd[11686]: Ended
+
+You need to specify the session bus on gst-client as well
+
+ gst-client --session
+
+
 ==== Creating pipeline Launcher could not run out of memory ====
 
 You likely are using the dbus.  For example, if you started GStreamer Daemon with
