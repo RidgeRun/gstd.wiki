@@ -21,6 +21,7 @@ The original gstd is tightly coupled to D-Bus.  Like Vala, using D-Bus for inter
 * Follow the same pipeline factory / pipeline control approach used by gstd.  Support the same set of commands.
 * Split gst-client into two.  The main part is a shared library (libgstclient0 used to interact with gstd-1.0 (again with support for multiple IPCs).  The other part of gst-client is the text-based command line parameter handling, that simply maps to the corresponding libgstclient API.
 * Add support for dynamic GStreamer debug output control (will require GStreamer debug to be reentrant).
+* Add support for branches in the pipeline can be enabled/disabled.  This may be pad-probe control or some other mechanism.
 
 
 
