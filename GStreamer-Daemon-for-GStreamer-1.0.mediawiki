@@ -1,0 +1,28 @@
+= Overview =
+
+GStreamer Daemon for GStreamer 1.0 (gstd-1.0) is a proposed fresh implementation of GStreamer Daemon, written in C, using the GStreamer 1.0 APIs.
+
+GStreamer Daemon is ''gst-launch'' on steroids which allows pipeline state control, element parameter setting, and a host of other operations on GStreamer pipeline as the pipelines are active.
+
+GStreamer Daemon supports a software architecture where gstd is responsible for audio/video streaming and a separate application is responsible for controlling the A/V streams.
+
+= History =
+
+GStreamer Daemon (gstd) was written to work with GStreamer 0.10 APIs.  gstd was developed after engineers at RidgeRun noticed many custom applications (developed for embedded Linux based A/V streaming products) had very similar requirements.
+
+At the time the original gstd was implemented, [http://en.wikipedia.org/wiki/Vala_%28programming_language%29 Vala] was an emerging language for gobject based development, so Vala was chosen for gstd.  Unfortunately, the GStreamer development community didn't move to Vala, so that made the gstd implementation non-standard.  The other challenge with Vala was often an addition to gstd needed a Vala extension in order to expose the posix API being used, so building gstd required first building Vala.
+
+The original gstd is tightly coupled to D-Bus.  Like Vala, using D-Bus for inter-process communication seemed a logical choice at the time.  Also like Vala, many people using gstd struggled more with getting D-Bus working than getting gstd working.  A gstd-1.0 design goal is to allow the user to choose with IPC to use.
+
+=  gstd-1.0 design goals =
+
+* Follow GStreamer 1.0 developer coding guidelines, including being written in C, with the purpose to have gstd-1.0 become a standard part of the GStreamer 1.0 distribution.
+* Allow support for more than one IPC, with the first two that are implemented being D-Bus and text-based TCP commands (like FTP).
+* Follow the same pipeline factory / pipeline control approach used by gstd.  Support the same set of commands.
+* Split gst-client into two.  The main part is a shared library (libgstclient0 used to interact with gstd-1.0 (again with support for multiple IPCs).  The other part of gst-client is the text-based command line parameter handling, that simply maps to the corresponding libgstclient API.
+* Add support for dynamic GStreamer debug output control (will require GStreamer debug to be reentrant).
+
+
+
+
+
