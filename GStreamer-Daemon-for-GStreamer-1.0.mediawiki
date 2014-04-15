@@ -23,10 +23,5 @@ The original gstd is tightly coupled to D-Bus.  Like Vala, using D-Bus for inter
 * Add support for dynamic GStreamer debug output control (will require GStreamer debug to be reentrant).
 * Add support for branches in the pipeline can be enabled/disabled.  This may be pad-probe control or some other mechanism.
 
-= Comments & Suggestions =
-1. gstd for Android. Possible IPC on Android: D-Bus (not part of Android SDK; relying on it should be avoided), sockets (too low-level...) and "native" Android IPC - Binder. Supporting the last one is preferable. Architecturally: implement core part as a C library (libgstd?), to be interfaced via JNI with Android GstService written in Java?
-
-2. Allow more fine-grained access to internal GStreamer elements and interfaces (e.g. GstBus) of the pipeline. At least one use case - porting existing GStreamer applications to be distributed (i.e. move GStreamer library from application to gstd - to allow the app and the gstd to be run on different machines; more about this topic is available here: https://fosdem.org/2014/schedule/event/virtiaas23/ )
-
 
 
