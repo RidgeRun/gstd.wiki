@@ -29,6 +29,9 @@ cd gstd
 <pre>
 ./configure
 </pre>
+
+GStreamer Daemon will detect if your system is using GStreamer 1.0 or GStreamer 0.10 and build appropriately.  If you want to force the version to build, add <tt>--with-gstreamer-version=1.0</tt> or <tt>--with-gstreamer-version=0.10</tt>.
+
 <pre>
 make
 </pre>
