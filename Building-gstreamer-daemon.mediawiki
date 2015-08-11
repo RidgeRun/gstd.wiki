@@ -62,14 +62,14 @@ gstd --session &
 
 gst-client --session create "videotestsrc name=vtest ! ffmpegcolorspace ! ximagesink"
 gst-client --session create "videotestsrc name=vtest ! warptv ! ffmpegcolorspace ! ximagesink"
-gst-client --session -p 0 play
 gst-client --session -p 1 play
+gst-client --session -p 2 play
 gst-client --session help set
-gst-client --session -p 0 set vtest pattern integer 1
-gst-client --session -p 1 set vtest pattern integer 11
-gst-client --session -p 0 set vtest pattern integer 0
-gst-client --session -p 0 destroy
+gst-client --session -p 1 set vtest pattern integer 1
+gst-client --session -p 2 set vtest pattern integer 11
+gst-client --session -p 1 set vtest pattern integer 0
 gst-client --session -p 1 destroy
+gst-client --session -p 2 destroy
 
 killall gstd
 </pre>
