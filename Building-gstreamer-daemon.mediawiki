@@ -1,3 +1,10 @@
+= Warning =
+This GStreamer Daemon version is deprecated. A new version was written from scratch on C in 2017 to take advantage of the GStreamer 1.x API and can be found here:
+
+[https://github.com/RidgeRun/gstd-1.x.git Gstd-1.x GitHub Project]
+
+[https://developer.ridgerun.com/wiki/index.php?title=Gstd-1.0 Gstd-1.x Documentation Wiki]
+
 == Host PC build ==
 
 You can build and run GStreamer Daemon on your host PC.  You need the development packages for dbus, dbus-glib, and gstreamer.
