@@ -5,6 +5,8 @@ This GStreamer Daemon version is deprecated. A new version was written from scra
 
 [https://developer.ridgerun.com/wiki/index.php?title=Gstd-1.0 Gstd-1.x Documentation Wiki]
 
+If you are interested on the old vala release please continue reading this page. Otherwise please use the new documentation.
+
 = Introduction =
 The GStreamer Daemon, called '''gstd''', is a multi-threaded application for controlling audio and video streaming using D-Bus messages.  GStreamer Daemon is written in Vala to simplify gobject management.  The Vala GStreamer binding is used to simplify access to the GStreamer library.  Although GStreamer Daemon was first used in embedded devices, there are no dependencies beyond GStreamer and D-Bus, and access to a Vala compiler if you want to modify the code.
 
